@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Libro - Lettura Vocale</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 800px;
+      margin: auto;
+      padding: 2rem;
+      background: #fdfdfd;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Introduzione</h1>
+  <p id="text">
+ <br><br>
+    Ciao! Questo libricino è tutto per te!
+Ecco le tue nuove flashcards che ti aiuteranno a capire cosa fare a scuola, passo dopo passo.
+
+Ogni carta ti mostra un’azione precisa, con un’immagine chiara ed una breve frase esplicativa.
+
+Con queste flashcards potrai comunicare, giocare, fare attività divertenti e... costruire la tua routine, cioè l’ordine delle cose che fai ogni giorno. In questo modo saprai sempre cosa succede nelle diverse fasi della tua giornata scolastica… e non ci saranno più sorprese!
+
+Pronta/o ad iniziare la giornata con le tue carte super speciali?
+
+Sì? Allora… via, si parte!
+
+  </p>
+  <button onclick="readText()">Leggi il Testo</button>
+
+  <script>
+    function readText() {
+      const synth = window.speechSynthesis;
+      const utter = new SpeechSynthesisUtterance(document.getElementById("text").innerText);
+      utter.lang = "it-IT";
+      synth.speak(utter);
+    }
+  </script>
+</body>
+</html>
